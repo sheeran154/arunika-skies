@@ -1,0 +1,59 @@
+/* Arunika Skies — HUD and screens. One job: the look of everything drawn
+   over the 3D world. The world itself is styled in world.js. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1a26; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#debug { display: none; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; color: #fff; z-index: 5; }
+.label { font-size: 11px; letter-spacing: 0.14em; opacity: 0.75; }
+.value { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.value.small { font-size: 13px; }
+
+.hud-top-left { position: absolute; top: 14px; left: 14px; display: flex; flex-direction: column; gap: 8px; }
+.instruments { display: flex; gap: 10px; }
+.gauge { background: rgba(8, 18, 28, 0.62); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 8px; padding: 6px 12px; min-width: 76px; }
+.gauge .label, .gauge .value { display: block; }
+#hdg-tape, #horizon { background: rgba(8, 18, 28, 0.45); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 8px; }
+
+.hud-top-right { position: absolute; top: 14px; right: 14px; text-align: right; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+.score-box, .timer-box { background: rgba(8, 18, 28, 0.62); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 8px; padding: 6px 12px; }
+.score-box .label, .timer-box .label { display: block; }
+.objective { background: rgba(255, 140, 26, 0.85); color: #1a1206; font-weight: 700; font-size: 14px; border-radius: 8px; padding: 7px 12px; max-width: 340px; }
+.timer-box .value.urgent { color: #ff5a3c; }
+
+.hud-bottom-left { position: absolute; left: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 6px; background: rgba(8, 18, 28, 0.55); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 8px; padding: 10px 12px; }
+.bar-row { display: flex; align-items: center; gap: 8px; }
+.bar-row .label { width: 34px; }
+.bar { width: 150px; height: 10px; background: rgba(255, 255, 255, 0.18); border-radius: 5px; overflow: hidden; }
+.fill { height: 100%; border-radius: 5px; transition: width 0.15s linear; }
+.fill.thr { background: #ffd34d; width: 0; }
+.fill.fuel { background: #37d67a; width: 100%; }
+.fill.fuel.low { background: #ff5a3c; }
+.fill.dmg { background: #ff8c1a; width: 0; }
+.fill.dmg.bad { background: #ff2e2e; }
+
+.hud-centre { position: absolute; left: 50%; top: 22%; transform: translateX(-50%); text-align: center; }
+#msg, #submsg { opacity: 0; transition: opacity 0.25s; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7); }
+#msg.show, #submsg.show { opacity: 1; }
+#msg { font-size: 34px; font-weight: 800; letter-spacing: 0.04em; color: #ffd34d; }
+#submsg { font-size: 17px; font-weight: 600; color: #fff; margin-top: 4px; }
+
+.screen { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(6, 16, 26, 0.55); z-index: 10; }
+.screen.hidden { display: none; }
+.panel { background: rgba(10, 24, 36, 0.92); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 16px; padding: 30px 36px; max-width: 620px; width: calc(100% - 48px); color: #eef6fb; text-align: center; box-shadow: 0 18px 60px rgba(0, 0, 0, 0.5); }
+.panel.small { max-width: 440px; }
+.panel h1 { margin: 0 0 6px; font-size: 46px; letter-spacing: 0.08em; color: #ffd34d; }
+.panel h2 { margin: 0 0 8px; font-size: 30px; letter-spacing: 0.06em; color: #ffd34d; }
+.tagline { margin: 0 0 20px; font-size: 16px; opacity: 0.9; }
+#mission-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+.mission-btn { pointer-events: auto; cursor: pointer; text-align: left; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 10px; color: #fff; padding: 12px 16px; font-size: 15px; }
+.mission-btn:hover { background: rgba(255, 211, 77, 0.22); border-color: #ffd34d; }
+.mission-btn b { display: block; font-size: 17px; margin-bottom: 2px; }
+.mission-btn span { opacity: 0.85; font-size: 13.5px; }
+.controls { font-size: 13.5px; line-height: 1.9; opacity: 0.85; margin-bottom: 10px; }
+.controls b { color: #ffd34d; }
+.foot { font-size: 12.5px; opacity: 0.6; margin: 6px 0 0; }
+.score-line { font-size: 22px; font-weight: 800; color: #ffd34d; }
+.btn { pointer-events: auto; cursor: pointer; display: inline-block; margin: 8px 6px 0; padding: 11px 22px; border-radius: 10px; border: 1px solid #ffd34d; background: #ffd34d; color: #1a1206; font-weight: 800; font-size: 15px; }
+.btn.ghost { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.4); }

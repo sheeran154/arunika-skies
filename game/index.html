@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arunika Skies — Island Hopper Flight</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Arunika Skies: fly the island hopper across the Nusa archipelago"></canvas>
+
+<div id="hud" aria-hidden="false">
+  <div class="hud-top-left">
+    <div class="instruments">
+      <div class="gauge"><span class="label">ALT ft</span><span class="value" id="alt">0</span></div>
+      <div class="gauge"><span class="label">SPD kt</span><span class="value" id="spd">0</span></div>
+      <div class="gauge"><span class="label">HDG</span><span class="value" id="hdg">090</span></div>
+    </div>
+    <canvas id="hdg-tape" width="220" height="42"></canvas>
+    <canvas id="horizon" width="170" height="100"></canvas>
+  </div>
+
+  <div class="hud-top-right">
+    <div class="score-box"><span class="label">SCORE</span><span class="value" id="score">0</span></div>
+    <div class="objective" id="objective">Select a sortie</div>
+    <div class="timer-box"><span class="label">TIME</span><span class="value" id="timer">—</span></div>
+  </div>
+
+  <div class="hud-bottom-left">
+    <div class="bar-row"><span class="label">THR</span><div class="bar"><div class="fill thr" id="throttle-fill"></div></div></div>
+    <div class="bar-row"><span class="label">FUEL</span><div class="bar"><div class="fill fuel" id="fuel-fill"></div></div><span class="value small" id="fuel-text">100%</span></div>
+    <div class="bar-row"><span class="label">DMG</span><div class="bar"><div class="fill dmg" id="dmg-fill"></div></div></div>
+  </div>
+
+  <div class="hud-centre">
+    <div id="msg"></div>
+    <div id="submsg"></div>
+  </div>
+</div>
+
+<div id="screen-title" class="screen">
+  <div class="panel">
+    <h1>ARUNIKA SKIES</h1>
+    <p class="tagline">Island-hopper flight over the Nusa archipelago. Rings, runways, weather — and just enough fuel.</p>
+    <div id="mission-list"></div>
+    <div class="controls">
+      <div><b>↑ ↓</b> pitch &nbsp; <b>← →</b> bank &amp; turn</div>
+      <div><b>W / S</b> throttle &nbsp; <b>A / D</b> rudder &nbsp; <b>Space</b> airbrake</div>
+      <div><b>Mouse</b> steer &nbsp; <b>F</b> flaps &nbsp; <b>G</b> gear &nbsp; <b>C</b> camera &nbsp; <b>P</b> pause &nbsp; <b>R</b> restart</div>
+    </div>
+    <p class="foot">Fly the rings, land the legs, mind the fuel. An original game — built for make.fun.</p>
+  </div>
+</div>
+
+<div id="screen-pause" class="screen hidden">
+  <div class="panel small">
+    <h2>PAUSED</h2>
+    <p>Take a breath. The islands will wait.</p>
+    <button id="resume-btn" class="btn">Resume</button>
+    <button id="pause-title-btn" class="btn ghost">Back to title</button>
+  </div>
+</div>
+
+<div id="screen-over" class="screen hidden">
+  <div class="panel small">
+    <h2 id="over-title">SORTIE FAILED</h2>
+    <p id="over-reason"></p>
+    <p id="over-score" class="score-line"></p>
+    <button id="again-btn" class="btn">Fly again (R)</button>
+    <button id="title-btn" class="btn ghost">Back to title</button>
+  </div>
+</div>
+
+<div id="screen-done" class="screen hidden">
+  <div class="panel small">
+    <h2 id="done-title">SORTIE COMPLETE</h2>
+    <p id="done-lines"></p>
+    <p id="done-score" class="score-line"></p>
+    <button id="done-again-btn" class="btn">Fly again (R)</button>
+    <button id="done-title-btn" class="btn ghost">Back to title</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<pre id="debug"></pre>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
